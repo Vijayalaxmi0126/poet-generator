@@ -1,0 +1,254 @@
+/* ============================
+   GLOBAL STYLING
+   ============================ */
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #d7e3ff, #f8faff);
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.35);
+
+  --primary: #2563eb;
+  --primary-hover: #3b82f6;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+
+  --shadow-strong: 0 10px 25px rgba(0,0,0,0.12);
+  --shadow-soft: 0 6px 18px rgba(0,0,0,0.06);
+
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--text-dark);
+}
+
+/* ============================
+   LAYOUT
+   ============================ */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+
+h1 {
+  width: 100%;
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+/* ============================
+   LEFT / RIGHT CARDS
+   ============================ */
+
+.left, .right {
+  flex: 1;
+  min-width: 320px;
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 25px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+  transition: 0.3s ease;
+}
+
+.left:hover, .right:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* ============================
+   INPUTS
+   ============================ */
+
+label {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: var(--text-dark);
+}
+
+#topic {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid #d1d5db;
+  outline: none;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  transition: 0.2s;
+}
+
+#topic:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ============================
+   WEBCAM AREA
+   ============================ */
+
+.webcam-area {
+  position: relative;
+  height: 300px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+/* ============================
+   BUTTONS
+   ============================ */
+
+button {
+  display: inline-block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  transition: 0.25s;
+}
+
+button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* ============================
+   UPLOAD SECTION
+   ============================ */
+
+.upload-area {
+  margin-top: 20px;
+  border: 1px dashed var(--primary);
+  padding: 18px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: rgba(255,255,255,0.5);
+}
+
+.upload-area h3 {
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.upload-area input {
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+/* ============================
+   FALLBACK DROPDOWN
+   ============================ */
+
+#fallbackEmotion {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid #d1d5db;
+  background: white;
+  font-size: 1rem;
+  margin-top: 15px;
+}
+
+/* ============================
+   PREVIEW IMAGES
+   ============================ */
+
+.snapshot-container {
+  margin-top: 18px;
+  background: rgba(255,255,255,0.65);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.snapshot-container img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  margin-top: 10px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ============================
+   RIGHT SIDE (RESULTS)
+   ============================ */
+
+#detected {
+  font-size: 1.2rem;
+  padding: 10px;
+  display: inline-block;
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid #e0e7ff;
+  color: var(--primary);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+pre#poem {
+  background: rgba(255,255,255,0.7);
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+}
+
+/* ============================
+   RESPONSIVE DESIGN
+   ============================ */
+
+@media (max-width: 780px) {
+  h1 {
+    font-size: 1.9rem;
+  }
+}

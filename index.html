@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Emotion-Based Poem Generator</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <!-- Correct CSS filename -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=20">
+
+    <!-- face-api.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.min.js"></script>
+
+    <!-- Main JS -->
+    <script defer src="{{ url_for('static', filename='script.js') }}?v=20"></script>
+</head>
+
+<body>
+<main class="container">
+
+    <h1>Emotion-Based Poem Generator</h1>
+
+    <!-- LEFT SIDE -->
+    <section class="left">
+
+        <!-- Topic Input -->
+        <label for="topic">Enter a topic for your poem:</label>
+        <input id="topic" placeholder="e.g., friendship, rain, love..." />
+
+        <!-- Webcam -->
+        <div class="webcam-area">
+            <video id="video" autoplay muted playsinline></video>
+        </div>
+
+        <!-- Capture Button -->
+        <button id="captureBtn">📸 Capture from Webcam & Generate Poem</button>
+
+        <!-- Upload Picture -->
+        <div class="upload-area">
+            <h3>Or Upload a Picture</h3>
+            <input type="file" id="uploadImage" accept="image/*">
+        </div>
+
+        <!-- Fallback Emotion -->
+        <select id="fallbackEmotion">
+            <option value="neutral">neutral (default)</option>
+            <option value="happy">happy</option>
+            <option value="sad">sad</option>
+            <option value="angry">angry</option>
+            <option value="surprised">surprised</option>
+            <option value="fearful">fearful</option>
+        </select>
+
+        <!-- Snapshot Preview -->
+        <div id="snapshotContainer" class="snapshot-container" style="display:none;">
+            <h3>Captured Webcam Image:</h3>
+            <img id="snapshot" alt="snapshot preview">
+        </div>
+
+        <!-- Uploaded Image Preview -->
+        <div id="uploadedPreviewContainer" class="snapshot-container" style="display:none;">
+            <h3>Uploaded Image:</h3>
+            <img id="uploadedPreview" alt="uploaded preview">
+        </div>
+
+    </section>
+
+    <!-- RIGHT SIDE -->
+    <section class="right">
+
+        <h2>Detected Emotion</h2>
+        <p id="detected">— none yet —</p>
+
+        <h2>Your Poem</h2>
+        <pre id="poem">Poem will appear here...</pre>
+
+    </section>
+
+</main>
+</body>
+</html>
